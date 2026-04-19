@@ -1,15 +1,22 @@
-# 💠 AOS Module: Workflow_INIT
-## 指令：[INIT] <User_Target>
-## 作用：从模糊目标启动跨项目“构思流”
+# 💠 AOS Workflow: INIT (Bootstrapping Engine)
+## 触发条件：识别到关键词 [INIT]
 
-### [INPUT]
-- `User_Target`: 用户输入的原始意图（文字或灵感）。
+### [CONSTRAINTS]
+- 严禁空降代码。
+- 必须在执行前清空 `flow/01_Ideation_Threads/` 的冲突会话。
 
-### [PROCESS]
-1. **Target Ingestion**: 在 `flow/00_Mission_Control/Current_Mission.md` 记录核心愿景。
-2. **Thread Creation**: 在 `flow/01_Ideation_Threads/` 创建以日期命名的讨论文件（如 `2026-04-18_Discussion.md`）。
-3. **Initial Brainstorm**: Agent 基于 ADR-0001 提出首轮实现路径建议。
+### [EXECUTION_STEPS]
+1. **Define Objective**: 
+   - 读取 `<User_Target>`。
+   - 更新 `flow/00_Mission_Control/Current_Mission.md`，状态标记为 `IDEATION`。
+2. **Setup Thread**: 
+   - 在 `flow/01_Ideation_Threads/` 下新建 `Initial_Scope.md`。
+   - **Output Format**: 必须包含目标分解、初始技术选型、潜在风险三部分。
+3. **Register Task**: 
+   - 调用 ClickUp API 创建一个类型为 `Project Initiation` 的任务。
+   - 将 Task URL 返回给用户。
 
-### [OUTPUT]
-- **Obsidian**: 初始化完成的 00 和 01 目录。
-- **Response**: 向用户汇报任务 ID 及初始脑暴结论。
+### [SUCCESS_CRITERIA]
+- `flow/00` 已更新。
+- `flow/01` 已创建。
+- 对话框输出了明确的任务索引。
