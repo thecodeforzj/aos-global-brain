@@ -9,6 +9,7 @@
 - **II (Initiation Interval)**: 所有的调度逻辑必须以 II 为模。
 - **Physical Uniqueness**: 同一时隙（Time-step）、同一单元（Unit-ID）禁止有两个指令占用。
 - **Register Lifetime**: 寄存器生命周期禁止重叠（除非实现特殊的寄存器重命名逻辑）。
+- **AX_07 (Complexity Scaling)**: 对于 20+ 输入的大规模算子，强制执行分区对齐（Partitioned Alignment），严禁 100+ 指令单平面搜索。
 
 ## 2. 定向执行流 (Directed Workflow)
 
